@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TKA 2025 SMA N 1 Purwokerto</title>
+
+<style>
+body{font-family:Arial;background:#f2f2f2;margin:0}
+.container{max-width:900px;margin:30px auto;background:#fff;border-radius:6px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.header{background:#0f5d2d;color:#fff;text-align:center;padding:30px}
+.header img{width:90px}
+.content{padding:30px}
+.input-group{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+input,button{padding:12px;font-size:15px}
+button{cursor:pointer}
+.row{display:grid;grid-template-columns:200px 1fr;border-bottom:1px solid #ddd;padding:8px}
+.label{font-weight:bold}
+.error{color:red;text-align:center;margin-top:20px}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <div class="header">
+    <img src="https://sman1purwokerto.sch.id/wp-content/uploads/2020/07/smansa.png">
+    <h2>PENGUMUMAN HASIL TKA 2025</h2>
+    <p>SMA Negeri 1 Purwokerto</p>
+  </div>
+
+  <div class="content">
+    <div class="input-group">
+      <input id="nisn" placeholder="NISN">
+      <input id="password" type="password" placeholder="Password">
+      <button onclick="cek()">Cek</button>
+    </div>
+    <div id="hasil"></div>
+  </div>
+</div>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbz-Zb7WhsL6YopGxv3mqbX-rT791pVMI-BTQEjBSU3PyamLfjoBRA4k_4RNl-31eeETEQ/exec";
+
+function cek(){
+  const nisn = document.getElementById("nisn").value.trim();
+  const password = document.getElementById("password").value.trim();
+  document.getElementById("hasil").innerHTML = "Memproses...";
+
+  fetch(`${API_URL}?nisn=${nisn}&password=${password}`)
+    .then(r=>r.json())
+    .then(d=>{
+      if(d.status==="ok"){
+        document.getElementById("hasil").innerHTML = `
+        <div class="row"><div class="label">Nama</div><div>${d.nama}</div></div>
+        <div class="row"><div class="label">TTL</div><div>${d.ttl}</div></div>
+        <div class="row"><div class="label">Bahasa Indonesia</div><div>${d.indo}</div></div>
+        <div class="row"><div class="label">Matematika</div><div>${d.mtk}</div></div>
+        <div class="row"><div class="label">Bahasa Inggris</div><div>${d.ing}</div></div>
+        <div class="row"><div class="label">${d.pil1_mapel}</div><div>${d.pil1_nilai}</div></div>
+        <div class="row"><div class="label">${d.pil2_mapel}</div><div>${d.pil2_nilai}</div></div>`;
+      } else {
+        document.getElementById("hasil").innerHTML =
+          `<div class="error">${d.pesan}</div>`;
+      }
+    });
+}
+</script>
+</body>
+</html>
